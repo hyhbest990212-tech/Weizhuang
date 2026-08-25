@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Local agent/workspace metadata
+.workbuddy/
+
+# Backups and alternate drafts
+/index_backup*.html
+/index_trae.html
+
+# Source documents and archives
+*.docx
+*.pptx
+*.zip
+
+# Raw media not needed by index.html
+/image/*
+!/image/douyin.jpg
+
+/assets/video/*
+!/assets/video/1-1.mp4
+!/assets/video/2-2.mp4
+!/assets/video/3-3.mp4
+!/assets/video/compressed/
+!/assets/video/compressed/**
+
+/assets/people/
+/assets/vibrant/
+
+# Prototype pages and their heavy media directories
+/activity_*.html
+/chanyefazhan/
+/current.docx
+/current.html
+/history.docx
+/history.html
+/huolixiangcun/
+/industry.html
+/map/
+/map_demo_minimal.html
+/map_demo_overlay.html
+/map_preview.html
+/tiered-map-zoom.zip
+/village-overview.html
