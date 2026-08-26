@@ -1160,14 +1160,14 @@
 
         .people-scroll {
             position: relative;
-            height: 360vh;
+            height: 240vh;
         }
 
         .people-stage {
             position: sticky;
             top: 0;
             height: 100vh;
-            min-height: 720px;
+            min-height: 100vh;
             overflow: hidden;
             background: var(--color-bg);
         }
@@ -1426,12 +1426,12 @@
 
         @media (max-width: 820px) {
             .people-scroll {
-                height: 360svh;
+                height: 240svh;
             }
 
             .people-stage {
-                min-height: 620px;
                 height: 100svh;
+                min-height: 100svh;
             }
 
             .people-stage__inner {
@@ -1517,15 +1517,13 @@
         /* ==================== 韦庄产业：两屏视差 + 数字滚动 ==================== */
         .industry-scroll {
             position: relative;
-            height: 220vh;
+            height: auto;
         }
 
         .industry-stage {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            min-height: 760px;
-            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            overflow: visible;
             background: var(--color-bg);
         }
 
@@ -1533,9 +1531,9 @@
             position: relative;
             z-index: 2;
             width: min(1180px, calc(100% - 8vw));
-            height: 100%;
+            min-height: 100vh;
             margin: 0 auto;
-            padding: 5.2rem 0 0.9rem;
+            padding: 5.2rem 0 3rem;
             display: flex;
             flex-direction: column;
         }
@@ -1556,22 +1554,23 @@
 
         .industry-main {
             position: relative;
-            flex: 1;
+            flex: 0 0 auto;
             min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
         }
 
         .industry-panel {
-            position: absolute;
-            inset: 0;
+            position: relative;
             display: grid;
             grid-template-columns: minmax(0, 0.9fr) minmax(340px, 1.1fr);
             align-items: center;
             gap: clamp(1.5rem, 5vw, 4rem);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(24px);
-            pointer-events: none;
-            transition: opacity 550ms ease, transform 550ms ease, visibility 550ms ease;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
         }
 
         .industry-panel.is-active {
@@ -1681,16 +1680,15 @@
         }
 
         .industry-growth {
-            position: absolute;
-            inset: 0;
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(24px);
-            pointer-events: none;
-            transition: opacity 550ms ease, transform 550ms ease, visibility 550ms ease;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
+            margin-top: 2rem;
         }
 
         .industry-growth.is-active {
@@ -1723,8 +1721,8 @@
         .industry-growth__line::before {
             content: "";
             position: absolute;
-            left: 12%;
-            right: 12%;
+            left: 14px;
+            right: 14px;
             top: 12px;
             height: 3px;
             border-radius: 999px;
@@ -1767,7 +1765,7 @@
         }
 
         .industry-supplement {
-            display: none;
+            display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 0.8rem;
             margin-top: 0.8rem;
@@ -1812,17 +1810,16 @@
 
         @media (max-width: 900px) {
             .industry-scroll {
-                height: 230svh;
+                height: auto;
             }
 
             .industry-stage {
-                height: 100svh;
-                min-height: 680px;
+                min-height: 100svh;
             }
 
             .industry-stage__inner {
                 width: min(100% - 2rem, 640px);
-                padding: 5.2rem 0 1rem;
+                padding: 5.2rem 0 2.4rem;
             }
 
             .industry-panel {
@@ -2089,55 +2086,6 @@
             .contact-qr-grid {
                 grid-template-columns: 1fr;
             }
-        }
-
-        /* ==================== 活力乡村全屏视频播放 ==================== */
-        .video-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 1200;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(4, 6, 4, 0.96);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 250ms ease, visibility 250ms ease;
-        }
-
-        .video-modal.is-open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .video-modal__video {
-            width: 100%;
-            height: 100%;
-            max-height: 100vh;
-            object-fit: contain;
-            background: #000;
-        }
-
-        .video-modal__close {
-            position: fixed;
-            top: 22px;
-            right: 22px;
-            z-index: 1201;
-            width: 48px;
-            height: 48px;
-            border: none;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            color: #202420;
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-            transition: transform 200ms ease, background 200ms ease;
-        }
-
-        .video-modal__close:hover {
-            transform: rotate(90deg);
-            background: #fff;
         }
 
     </style>
@@ -2931,6 +2879,8 @@
                 { selector: '.section__eyebrow', kind: 'eyebrow' },
                 { selector: '.section__title',   kind: 'title' },
                 { selector: '.section__subtitle', kind: 'subtitle' },
+                { selector: '.vibrant-marquee',  kind: 'subtitle' },
+                { selector: '.contact-qr-grid',  kind: 'subtitle' },
                 // 地图部分也加入错峰：控件跟 title 并行，地图本体跟 subtitle 并行
                 { selector: '.trace__controls',   kind: 'title' },
                 { selector: '.trace__viewport',   kind: 'subtitle' }
@@ -3009,15 +2959,15 @@
                     name: '何轶慧',
                     role: '2025 届定向选调生 · 洛阳市科技局',
                     tags: ['市科技局', '村里新媒体'],
-                    quote: '帮韦庄把“5G 辣椒”的故事讲给更多人听。',
-                    subquote: '驻村这一年，试着让好产品自己开口说话。',
+                    quote: '把田埂上的热闹，拍成外面看得见的风景。',
+                    subquote: '村里不缺好故事，缺的是把它们讲出去的喇叭。',
                     image: 'assets/img/heyihui-cutout.png',
                     cutout: true
                 },
                 {
                     name: '徐海祥',
                     role: '2025 届定向选调生 · 洛阳市农业农村局',
-                    tags: ['市农业农村局', '蹲点辣椒基地'],
+                    tags: ['市农业农村局'],
                     quote: '学农的人，终于把论文写在了田埂上。',
                     subquote: '从课堂到地头，看一株辣椒怎样连上产业。',
                     image: 'assets/img/xuhaixiang-cutout.png',
@@ -3028,7 +2978,7 @@
                     role: '2025 届定向选调生 · 中共洛阳市委员会办公室',
                     tags: ['市委办'],
                     quote: '从市里到村里，把“文件语言”翻译成“家常话”。',
-                    subquote: '政策落到最后，是村里人听得懂、用得上的一句话。',
+                    subquote: '',
                     image: 'assets/img/wangyuning-cutout.png',
                     cutout: true
                 },
@@ -3062,7 +3012,7 @@
                     '<h3 class="people-info__name">' + p.name + '</h3>' +
                     '<div class="people-info__tags">' + p.tags.map(tag => '<span class="people-info__tag">' + tag + '</span>').join('') + '</div>' +
                     '<p class="people-info__quote">“' + p.quote + '”</p>' +
-                    '<p class="people-info__subquote">' + p.subquote + '</p>';
+                    (p.subquote ? '<p class="people-info__subquote">' + p.subquote + '</p>' : '');
                 info.classList.remove('is-visible');
                 void info.offsetWidth;
                 info.classList.add('is-visible');
@@ -3114,14 +3064,8 @@
 
         /* ==================== 韦庄产业：滚动切屏、数字计数与 3D tilt ==================== */
         (function setupIndustrySection() {
-            const section = document.getElementById('industry');
-            const scroll = document.getElementById('industryScroll');
-            const supplement = document.getElementById('industrySupplement');
-            if (!section || !scroll) return;
-
             const panels = Array.from(document.querySelectorAll('[data-industry]'));
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let activeIndex = -1;
 
             function animateNumber(el) {
                 const target = Number(el.dataset.count || '0');
@@ -3141,29 +3085,6 @@
                 requestAnimationFrame(tick);
             }
 
-            function activatePanel(index) {
-                if (index === activeIndex) return;
-                activeIndex = index;
-                if (supplement) supplement.classList.toggle('is-active', index === 2);
-                panels.forEach(panel => {
-                    const isActive = Number(panel.dataset.industry) === index;
-                    panel.classList.toggle('is-active', isActive);
-                    if (isActive) panel.querySelectorAll('[data-count]').forEach(animateNumber);
-                });
-            }
-
-            function updateIndustryScroll() {
-                if (reduceMotion) return;
-                const total = scroll.offsetHeight - window.innerHeight;
-                if (total <= 0) return;
-                const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / total));
-                let next = 0;
-                if (progress < 0.34) next = 0;
-                else if (progress < 0.68) next = 1;
-                else next = 2;
-                activatePanel(next);
-            }
-
             document.querySelectorAll('[data-tilt]').forEach(card => {
                 card.addEventListener('pointermove', event => {
                     if (reduceMotion) return;
@@ -3178,83 +3099,21 @@
                 });
             });
 
-            window.addEventListener('scroll', updateIndustryScroll, { passive: true });
-            window.addEventListener('resize', updateIndustryScroll, { passive: true });
-            activatePanel(0);
-            if (reduceMotion) document.querySelectorAll('[data-count]').forEach(animateNumber);
-        })();
-
-        /* ==================== 活力乡村照片 → 全屏视频 ==================== */
-        (function setupVibrantVideo() {
-            function init() {
-                const modal = document.getElementById('videoModal');
-                const video = document.getElementById('videoModalVideo');
-                const close = document.getElementById('videoModalClose');
-                const marquee = document.querySelector('.vibrant-marquee');
-                if (!modal || !video || !close || !marquee) return;
-
-                const videoMap = {
-                    'assets/img/v-01.jpg': 'assets/video/compressed/vibrant-01.mp4',
-                    'assets/img/v-02.jpg': 'assets/video/compressed/vibrant-02.mp4',
-                    'assets/img/v-03.jpg': 'assets/video/compressed/vibrant-03.mp4',
-                    'assets/img/v-04.jpg': 'assets/video/compressed/vibrant-04.mp4',
-                    'assets/img/v-05.jpg': 'assets/video/compressed/vibrant-05.mp4',
-                    'assets/img/v-06.jpg': 'assets/video/compressed/vibrant-06.mp4',
-                    'assets/img/v-07.jpg': 'assets/video/compressed/vibrant-07.mp4',
-                    'assets/img/v-08.jpg': 'assets/video/compressed/vibrant-08.mp4',
-                    'assets/img/v-09.jpg': 'assets/video/compressed/vibrant-09.mp4',
-                    'assets/img/v-10.jpg': 'assets/video/compressed/vibrant-10.mp4',
-                    'assets/img/v-11.jpg': 'assets/video/compressed/vibrant-11.mp4',
-                    'assets/img/v-12.jpg': 'assets/video/compressed/vibrant-12.mp4',
-                    'assets/img/v-13.jpg': 'assets/video/compressed/vibrant-13.mp4',
-                    'assets/img/v-14.jpg': 'assets/video/compressed/vibrant-14.mp4',
-                    'assets/img/v-15.jpg': 'assets/video/compressed/vibrant-15.mp4',
-                    'assets/img/v-16.jpg': 'assets/video/compressed/vibrant-16.mp4'
-                };
-
-                function openVideo(src, poster) {
-                    video.setAttribute('poster', poster || '');
-                    video.src = src;
-                    modal.classList.add('is-open');
-                    modal.setAttribute('aria-hidden', 'false');
-                    marquee.classList.add('is-locked');
-                    document.body.style.overflow = 'hidden';
-                    const promise = video.play();
-                    if (promise) promise.catch(() => {});
-                }
-
-                function closeVideo() {
-                    video.pause();
-                    video.removeAttribute('src');
-                    video.load();
-                    modal.classList.remove('is-open');
-                    modal.setAttribute('aria-hidden', 'true');
-                    marquee.classList.remove('is-locked');
-                    document.body.style.overflow = '';
-                }
-
-                document.querySelectorAll('.vibrant-marquee__item').forEach(item => {
-                    const img = item.querySelector('img');
-                    if (!img) return;
-                    const key = img.getAttribute('src');
-                    const videoSrc = videoMap[key];
-                    if (videoSrc) item.addEventListener('click', () => openVideo(videoSrc, key));
-                });
-
-                close.addEventListener('click', closeVideo);
-                modal.addEventListener('click', event => {
-                    if (event.target === modal) closeVideo();
-                });
-                document.addEventListener('keydown', event => {
-                    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeVideo();
-                });
+            if (reduceMotion || !('IntersectionObserver' in window)) {
+                document.querySelectorAll('[data-count]').forEach(animateNumber);
+                return;
             }
 
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', init);
-            } else {
-                init();
-            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('[data-count]').forEach(animateNumber);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            panels.forEach(panel => observer.observe(panel));
         })();
 
 // ============ Lightbox：点击照片 → 大图预览 ============
@@ -3286,6 +3145,12 @@
             item.addEventListener('click', () => openLightbox(item.getAttribute('data-lightbox')));
         });
 
+        document.querySelectorAll('.vibrant-marquee__item').forEach(item => {
+            const img = item.querySelector('img');
+            if (!img) return;
+            item.addEventListener('click', () => openLightbox(img.getAttribute('src')));
+        });
+
         // 2) X 按钮关闭
         closeBtn.addEventListener('click', closeLightbox);
 
@@ -3307,12 +3172,6 @@
     }
 })();
     </script>
-
-    <!-- 活力乡村全屏视频播放 -->
-    <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-label="视频播放">
-        <button class="video-modal__close" id="videoModalClose" aria-label="关闭" type="button">×</button>
-        <video class="video-modal__video" id="videoModalVideo" controls playsinline preload="metadata"></video>
-    </div>
 
     <!-- Lightbox：点击照片打开整页预览 -->
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
